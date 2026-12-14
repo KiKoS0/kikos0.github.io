@@ -10,6 +10,5 @@ build_search_index = false
 [extra]
 # Put all your custom variables here
 
-[markdown]
-highlight_code = true
-highlight_theme = "agola-dark"
+[markdown.highlighting]
+theme = "github-dark"

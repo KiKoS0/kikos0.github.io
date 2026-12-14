@@ -1,0 +1,13 @@
+{% component page_info(page) %}
+<article class="entry">
+  <time datetime="{{ page.date }}">{{ page.date | date(format="%b %Y") }}</time>
+  <h3>
+    {% if page.extra.external is defined %}
+      <a href="{{ page.extra.external }}" target="_blank" rel="noopener">{{ page.title }} ↗</a>
+    {% else %}
+      <a href="{{ page.permalink }}">{{ page.title }}</a>
+    {% endif %}
+  </h3>
+  {% if page.extra.summary is defined %}<p>{{ page.extra.summary }}</p>{% endif %}
+</article>
+{% endcomponent page_info %}

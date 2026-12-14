@@ -1,8 +1,8 @@
 +++
-title = "Raytracer wasm support"
+title = "Ray tracing with WebAssembly"
 date = 2020-11-18
 [extra]
-summary = "Making a toy rust ray tracer work on a browser."
+summary = "Getting my multithreaded Rust ray tracer running in a browser."
 +++
 
 Lately, i got interested in ray tracing and i owe that to all the posts i see

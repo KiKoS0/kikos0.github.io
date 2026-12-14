@@ -1,0 +1,69 @@
+.resume {
+    line-height: 1.48;
+
+    section + section { margin-top: 3em; padding-top: 4em; border-top: 1px dashed $rule; }
+    header, footer, h3 {
+        display: flex;
+        justify-content: space-between;
+        gap: 1ch;
+    }
+    header span:last-child { text-align: right; }
+    h1, h2, h3 {
+        margin: 1.5em 0 1em;
+        a { color: inherit; text-decoration: none; white-space: pre-wrap; }
+    }
+    h1 { text-align: center; margin: 2.5em 0; }
+    h3 { flex-wrap: wrap; row-gap: 0; }
+    em { font-style: normal; font-weight: normal; }
+    p, nav, dl, address { margin: 1em 0 1em 3ch; }
+    nav a::after { content: attr(data-page); order: 2; }
+    :target:not(section) { background: #e2edf8; scroll-margin-top: 1em; }
+    footer { margin-top: 3em; color: $muted; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 1em 2ch; }
+    dd { margin: 0; }
+    address { font-style: normal; }
+    button {
+        display: block;
+        margin: 2em auto 0;
+        background: none;
+        border: none;
+        color: $accent;
+        font: inherit;
+        cursor: pointer;
+        &:hover { text-decoration: underline; }
+    }
+}
+
+@media screen and (max-width: 960px) {
+    .resume {
+        font-size: 14px;
+        header, footer { font-size: clamp(10px, 2.8vw, 13px); }
+        h1 { margin: 2em 0; }
+        p, nav, dl, address { margin-left: 1.5ch; }
+        h3 em { width: 100%; padding-left: 1.5ch; font-size: 13px; }
+        nav a { padding: .25em 0; }
+        dl { column-gap: 1ch; }
+    }
+}
+
+@page resume { margin: 15mm; }
+@media print {
+    body:has(.resume) {
+        page: resume;
+        width: auto;
+        margin: 0 auto;
+        font-size: 10pt;
+        background: white;
+        color: black;
+        .profile, button { display: none; }
+    }
+    .resume {
+        line-height: 1.25;
+        section { display: flex; flex-direction: column; min-height: 245mm; }
+        section + section { break-before: page; border: none; margin: 0; padding: 0; }
+        a { color: inherit; }
+        h2, h3 { margin: 1em 0 0; }
+        p, nav, address, dl { margin: .65em 0 0 3ch; }
+        footer { margin-top: auto; }
+    }
+}

@@ -3,29 +3,35 @@
 
 <head>
   <meta charset="utf-8">
-  <title>{% block title %}{{ page.title }} {% endblock title %} | Daghmoura Riadh</title>
+  <title>{% block title %}{{ page.title }}{% endblock title %} | Riadh Daghmoura</title>
+  <link rel="icon" href="/trio.webp" type="image/webp">
   <link rel="stylesheet"  href="{{ get_url(path='main.css', trailing_slash=false) }}" crossorigin>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if page.extra.external %}
+  {% if page is defined and page.extra.external is defined %}
   <meta http-equiv='refresh' content="0; URL={{ page.extra.external | safe }}">
   <meta name="description" content="{{ page.extra.summary }}">
   {% endif %}
 </head>
 
 <body>
-  <section class="section">
-    <div class="container">
-      <div class="navigation">
-        <ul>
-          <li><a href="/blog/">blog</a>
-          <li><a href="/ray-tracer/">raytracer</a>
-          <li><a href="/experience/">experience</a>
-          <li><a href="/about/">about</a>
-        </ul>
-      </div>
-      {% block content %} {% endblock %}
+  <header class="profile">
+    <a class="trio" href="/ray-tracer/" aria-label="Open my Rust ray tracer">
+      <img src="/trio.webp" width="200" height="160" alt="">
+    </a>
+    <div>
+      <a class="name" href="/">Riadh Daghmoura</a>
+      <div class="byline">Distributed systems engineer · Sousse, Tunisia</div>
     </div>
-  </section>
+    {% set path = current_path | default(value="") %}
+    <nav aria-label="Main">
+      <a href="/"{% if path == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="/blog/"{% if path == "/blog/" %} aria-current="page"{% endif %}>Writing</a>
+      <a href="/projects/"{% if path == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+      <a href="/about/"{% if path == "/about/" %} aria-current="page"{% endif %}>Résumé</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <script defer src="/trio.js"></script>
 </body>
 
 </html>

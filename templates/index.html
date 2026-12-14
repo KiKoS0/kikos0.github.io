@@ -1,11 +1,27 @@
 {% extends "base.html" %}
 
-{% block title %}
-section.title
-{% endblock title %}
+{% block title %}{{ section.title }}{% endblock title %}
 
 {% block content %}
-<h1 class="title">
-  This is my blog made with Zola.
-</h1>
+<p>I work on distributed execution and storage at <a href="https://www.inngest.com/">Inngest</a>. Before that I built real-time systems in Elixir.</p>
+<section class="contents">
+  <h2>01 &nbsp; Writing</h2>
+  {% set blog = get_section(path="blog/_index.md") %}
+  {% for post in blog.pages[:4] %}
+    <a href="{{ post.extra.external | default(value=post.permalink) }}">
+      {{ post.extra.short_title | default(value=post.title) }}
+      <time datetime="{{ post.date }}">{{ post.date | date(format="%Y-%m") }}</time>
+    </a>
+  {% endfor %}
+</section>
+<section class="contents">
+  <h2>02 &nbsp; Software</h2>
+  <a href="https://github.com/KiKoS0/ray-tracer">Rust ray tracer <small>Rust</small></a>
+  <a href="https://dbdtwitch.com/">Dead by Daylight Tooltips <small>Elixir</small></a>
+</section>
+<section class="contents">
+  <h2>03 &nbsp; About</h2>
+  <a href="/about/">Résumé <small>RD-01</small></a>
+  <a href="mailto:dag.riadh@gmail.com">Email <small>Contact</small></a>
+</section>
 {% endblock content %}

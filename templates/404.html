@@ -7,7 +7,8 @@
 {% block content %}
 <div class="not-found-parent">
     <article class="not-found">
-        <img style="color:red;" src="{{resize_image(path="./sad.png", width=100, height=100,op="fit")}}" alt="Sad face">
+        {% set image = resize_image(path="./sad.png", width=100, height=100, op="fit") %}
+        <img style="color:red;" src="{{ image.url }}" alt="Sad face">
         <header>
             <h1>404: Page not found</h1>
         </header>

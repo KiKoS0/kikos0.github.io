@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="resume">
+  {{ page.content | safe }}
+  <button type="button" onclick="window.print()">Print / Save PDF</button>
+</article>
+{% endblock content %}
