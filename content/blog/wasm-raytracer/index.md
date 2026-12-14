@@ -1,7 +1,9 @@
 +++
 title = "Ray tracing with WebAssembly"
 date = 2020-11-18
+description = "How I brought a Rust ray tracer to the browser with WebAssembly, splitting the image into bands for parallel rendering and sharing memory between workers."
 [extra]
+card = "social/wasm-raytracer.png"
 summary = "Getting my multithreaded Rust ray tracer running in a browser."
 +++
 

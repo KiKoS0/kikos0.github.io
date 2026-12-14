@@ -1,0 +1,64 @@
+{% if page is not defined and section is not defined %}
+  <title>Page not found | Riadh Daghmoura</title>
+  <meta name="robots" content="noindex">
+{% elif page is defined and page.extra.external is defined %}
+  <title>{{ page.title }}</title>
+  <link rel="canonical" href="{{ page.extra.external }}">
+  <meta http-equiv="refresh" content="0; URL={{ page.extra.external }}">
+{% else %}
+  {% if page is defined %}{% set doc = page %}{% else %}{% set doc = section %}{% endif %}
+  {% set title = doc.title %}
+  {% if path != "/" %}{% set title = title ~ " | Riadh Daghmoura" %}{% endif %}
+  {% set description = doc.description | default(value=doc.extra.summary) %}
+  {% set image = get_url(path=doc.extra.card | default(value="social/home.png")) %}
+  {% set article = page is defined and page.date is defined and page.date %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ current_url }}">
+  <meta property="og:site_name" content="Riadh Daghmoura">
+  <meta property="og:type" content="{% if article %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ current_url }}">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ title }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ image }}">
+  <meta name="twitter:image:alt" content="{{ title }}">
+  {% if path == "/" or path == "/about/" or article %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    {% if article %}
+    "@type": "BlogPosting",
+    "headline": {{ doc.title | json_encode | safe }},
+    "datePublished": "{{ page.date }}",
+    "image": "{{ image | safe }}",
+    {% elif path == "/about/" %}
+    "@type": "ProfilePage",
+    "name": "Riadh Daghmoura’s résumé",
+    {% else %}
+    "@type": "WebSite",
+    "name": "Riadh Daghmoura",
+    "alternateName": "KiKoS",
+    {% endif %}
+    "url": "{{ current_url | safe }}",
+    "description": {{ description | json_encode | safe }},
+    "{% if path == '/about/' %}mainEntity{% else %}author{% endif %}": {
+      "@type": "Person",
+      "@id": "https://kikos.dev/#riadh",
+      "name": "Riadh Daghmoura",
+      "alternateName": "KiKoS",
+      "url": "https://kikos.dev/about/",
+      "jobTitle": "Distributed Systems Engineer",
+      "worksFor": {"@type": "Organization", "name": "Inngest", "url": "https://www.inngest.com/"},
+      "sameAs": ["https://github.com/KiKoS0", "https://www.linkedin.com/in/riadh-daghmoura-043077185/"]
+    }
+  }
+  </script>
+  {% endif %}
+{% endif %}

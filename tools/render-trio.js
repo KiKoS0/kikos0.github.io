@@ -1,7 +1,5 @@
-// The original WASM resolves ./worker.js relative to its caller. Run it
-// from the site root so it also works on nested posts.
-importScripts('/wasm_client.js');
-const ready = wasm_bindgen('/wasm_client_bg.wasm').then(() => new wasm_bindgen.WorkerPool(1));
+// Run this script in the console at /ray-tracer/ once Render is enabled.
+// Save the downloaded sprite sheet and center frame in static/.
 
 function sphere(center, radius, material) {
     return { Sphere: { center: { e: center }, radius, material } };
@@ -18,8 +16,7 @@ const trio = [
 ];
 
 async function trace(scene) {
-    const pool = await ready;
-    const task = wasm_bindgen.RayTracerRuntime.new(scene).render(1, pool);
+    const task = wasm_bindgen.RayTracerRuntime.new(scene).render(4, pool);
     try {
         return await task.promise();
     } finally {
@@ -27,9 +24,9 @@ async function trace(scene) {
     }
 }
 
-async function draw({ angle, fine }) {
+async function draw(angle, width) {
     const camera = {
-        width: fine ? 200 : 100,
+        width,
         aspect_ratio: 1.25,
         lookfrom: { e: [2.7 * Math.sin(angle * 0.56), 2.3, 5.6 * Math.cos(angle * 0.56)] },
         lookat: { e: [0, 0.59, 0] },
@@ -39,11 +36,11 @@ async function draw({ angle, fine }) {
     };
     // At depth one, hits are black and the sky's blue channel is white.
     // Use that silhouette as alpha without changing the Rust renderer.
-    const mask = await trace({ ...camera, objects: trio, max_depth: 1, samples_per_pixel: fine ? 4 : 1 });
+    const mask = await trace({ ...camera, objects: trio, max_depth: 1, samples_per_pixel: 16 });
     const image = await trace({
         ...camera,
         max_depth: 6,
-        samples_per_pixel: fine ? 8 : 1,
+        samples_per_pixel: 48,
         objects: [
             ...trio,
             sphere([0, -1000, 0], 1000, { Lambertian: { albedo: { e: [0.37, 0.49, 0.42] } } }),
@@ -53,7 +50,33 @@ async function draw({ angle, fine }) {
     for (let i = 0; i < image.data.length; i += 4) {
         image.data[i + 3] = mask.data[i + 3] - mask.data[i + 2];
     }
-    postMessage(image);
+    return image;
 }
 
-onmessage = ({ data }) => draw(data).catch(() => postMessage(null));
+function save(canvas, name) {
+    const link = document.createElement('a');
+    link.download = name;
+    link.href = canvas.toDataURL('image/webp', 0.85);
+    link.click();
+}
+
+async function renderTrio() {
+    const sheet = document.createElement('canvas');
+    const width = 160, height = 128, columns = 9;
+    sheet.width = width * columns;
+    sheet.height = height * columns;
+    for (let i = 0; i < columns ** 2; i++) {
+        const frame = await draw(i / 40 - 1, width);
+        sheet.getContext('2d').putImageData(frame, i % columns * width, Math.floor(i / columns) * height);
+        if (i === 40) {
+            const still = document.createElement('canvas');
+            still.width = width;
+            still.height = height;
+            still.getContext('2d').putImageData(frame, 0, 0);
+            save(still, 'trio.webp');
+        }
+    }
+    save(sheet, 'trio-views.webp');
+}
+
+renderTrio();

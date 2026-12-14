@@ -3,26 +3,23 @@
 
 <head>
   <meta charset="utf-8">
-  <title>{% block title %}{{ page.title }}{% endblock title %} | Riadh Daghmoura</title>
   <link rel="icon" href="/trio.webp" type="image/webp">
   <link rel="stylesheet"  href="{{ get_url(path='main.css', trailing_slash=false) }}" crossorigin>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if page is defined and page.extra.external is defined %}
-  <meta http-equiv='refresh' content="0; URL={{ page.extra.external | safe }}">
-  <meta name="description" content="{{ page.extra.summary }}">
-  {% endif %}
+  {% set path = current_path | default(value="") %}
+  {% include "metadata.html" %}
 </head>
 
 <body>
   <header class="profile">
     <a class="trio" href="/ray-tracer/" aria-label="Open my Rust ray tracer">
-      <img src="/trio.webp" width="200" height="160" alt="">
+      <img src="/trio.webp" width="160" height="128" alt="">
     </a>
     <div>
-      <a class="name" href="/">Riadh Daghmoura</a>
+      {% if path == "/" %}<h1 class="name">Riadh Daghmoura</h1>
+      {% else %}<a class="name" href="/">Riadh Daghmoura</a>{% endif %}
       <div class="byline">Distributed systems engineer · Sousse, Tunisia</div>
     </div>
-    {% set path = current_path | default(value="") %}
     <nav aria-label="Main">
       <a href="/"{% if path == "/" %} aria-current="page"{% endif %}>Home</a>
       <a href="/blog/"{% if path == "/blog/" %} aria-current="page"{% endif %}>Writing</a>
@@ -31,7 +28,9 @@
     </nav>
   </header>
   <main>{% block content %}{% endblock %}</main>
+  {% if path != "/ray-tracer/" %}
   <script defer src="/trio.js"></script>
+  {% endif %}
 </body>
 
 </html>

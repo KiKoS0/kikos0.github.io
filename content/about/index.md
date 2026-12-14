@@ -1,7 +1,10 @@
 +++
 title = "Résumé · RFC RD-01"
+description = "Riadh Daghmoura’s résumé in RFC form: distributed execution and storage at Inngest, real-time systems in Elixir, selected writing and contact details."
 template = "resume.html"
 aliases = ["experience/", "resume/"]
+[extra]
+card = "social/resume.png"
 +++
 
 <section id="top">

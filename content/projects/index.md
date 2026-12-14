@@ -1,5 +1,8 @@
 +++
 title = "Projects"
+description = "Software projects by Riadh Daghmoura, including a Twitch extension built with Phoenix, OpenCV and TensorFlow."
+[extra]
+card = "social/projects.png"
 +++
 
 # Projects
