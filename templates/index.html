@@ -7,7 +7,7 @@
   {% set blog = get_section(path="blog/_index.md") %}
   {% for post in blog.pages[:4] %}
     <a href="{{ post.extra.external | default(value=post.permalink) }}">
-      {{ post.extra.short_title | default(value=post.title) }}
+      {{ post.extra.short_title | default(value=post.title) }}{% if post.extra.external is defined %}&nbsp;↗{% endif %}
       <time datetime="{{ post.date }}">{{ post.date | date(format="%Y-%m") }}</time>
     </a>
   {% endfor %}

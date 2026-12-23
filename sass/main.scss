@@ -76,8 +76,8 @@ pre { overflow-x: auto; padding: 16px; font-size: 14px; }
 .pagination { display: flex; justify-content: space-between; margin-top: 2em; }
 .entry {
     margin: 2em 0;
-    time { float: right; margin-left: 1em; color: $muted; font-size: .88em; }
-    p { margin: .4em 0 0; color: $muted; font-size: .9em; }
+    .publication { margin-top: .25em; color: $muted; font-size: .85em; }
+    p { margin: .4em 0 0; font-size: .9em; }
 }
 .grey-ital { color: $muted; font-size: .9em; }
 
