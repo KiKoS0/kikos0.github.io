@@ -31,6 +31,10 @@
   {% if path != "/ray-tracer/" %}
   <script defer src="/trio.js"></script>
   {% endif %}
+  {% if config.base_url == "https://kikos.dev/" and (section is defined or (page is defined and page.extra.external is not defined)) %}
+  <script async crossorigin="anonymous" src="https://gc.zgo.at/count.js"
+          data-goatcounter="https://kikos.goatcounter.com/count"></script>
+  {% endif %}
 </body>
 
 </html>
