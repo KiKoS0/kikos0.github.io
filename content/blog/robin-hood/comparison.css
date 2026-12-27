@@ -1,0 +1,38 @@
+.campaign-map { margin: 1.5em 0; }
+.campaign-map div { position: relative; --split: 50%; }
+.campaign-map img { display: block; width: 100%; height: auto; }
+.campaign-map img + img {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.campaign-map div::after {
+    content: '↔';
+    position: absolute;
+    top: 50%;
+    left: var(--split);
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #174e85;
+    border-radius: 50%;
+    font: 22px/32px sans-serif;
+    width: 32px;
+    text-align: center;
+    box-shadow: 0 1px 4px #0005;
+    pointer-events: none;
+}
+.campaign-map input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: linear-gradient(to right, transparent calc(var(--split) - 1px), white 0 calc(var(--split) + 1px), transparent 0);
+    cursor: ew-resize;
+    touch-action: pan-y;
+    outline-offset: 3px;
+}
+.campaign-map input::-webkit-slider-thumb { appearance: none; width: 1px; }
+.campaign-map input::-moz-range-thumb { opacity: 0; width: 1px; }
+.campaign-map figcaption { display: flex; justify-content: space-between; font-size: .88em; margin-top: .4em; }
